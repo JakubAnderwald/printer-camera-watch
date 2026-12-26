@@ -1,0 +1,28 @@
+[project]
+name = "printer-camera-watch"
+version = "0.1.0"
+description = "Command line photos and pan/tilt control for Tapo cameras watching a 3D printer"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "onvif-zeep-async==4.3.0",
+    "pytapo==3.4.46",
+    "tomlkit>=0.13",
+]
+
+[project.scripts]
+camera = "camera_watch.cli:entry"
+
+[dependency-groups]
+dev = ["pytest>=8", "pytest-xdist>=3.6"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/camera_watch"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["launchd: loads a temporary LaunchAgent under a test-only label"]
